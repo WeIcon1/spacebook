@@ -1,0 +1,10 @@
+npm run test:e2e
+Chromium 158.0.8127.109
+
+> playwright test
+Running 4 tests using 1 worker
+  ok 1 tests\booking.spec.js:20:1 › Восстанавливает время и проектор после F5 на шаге услуг (662ms)
+  ok 2 tests\booking.spec.js:48:1 › Прямой вход на проверку и время 19:00–21:00 блокируются (371ms)
+  ok 3 tests\booking.spec.js:73:1 › После 409 предлагает свободное время, отправляет и показывает бронь в истории (925ms)
+  ok 4 tests\example.spec.js:2:1 › Стартовая страница доступна (203ms)
+  4 passed (1.8m)
