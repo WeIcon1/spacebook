@@ -1,10 +1,13 @@
-npm run test:e2e
-Chromium 158.0.8127.109
+Playwright · production-сборка
+SpaceBook: http://127.0.0.1:4176 (dist)
 
-> playwright test
-Running 4 tests using 1 worker
-  ok 1 tests\booking.spec.js:20:1 › Восстанавливает время и проектор после F5 на шаге услуг (662ms)
-  ok 2 tests\booking.spec.js:48:1 › Прямой вход на проверку и время 19:00–21:00 блокируются (371ms)
-  ok 3 tests\booking.spec.js:73:1 › После 409 предлагает свободное время, отправляет и показывает бронь в истории (925ms)
-  ok 4 tests\example.spec.js:2:1 › Стартовая страница доступна (203ms)
-  4 passed (1.8m)
+Running 6 tests using 1 worker
+
+  ok 1 tests\booking.spec.js:20:1 › Восстанавливает время и проектор после F5 на шаге услуг (629ms)
+  ok 2 tests\booking.spec.js:48:1 › Прямой вход на проверку и время 19:00–21:00 блокируются (276ms)
+  ok 3 tests\booking.spec.js:73:1 › После 409 предлагает свободное время, отправляет и показывает бронь в истории (818ms)
+  ok 4 tests\budget.spec.js:13:1 › Подбор показывает полную цену и меняет результаты при снижении бюджета с 5000 до 2000 ₽ (301ms)
+  ok 5 tests\budget.spec.js:48:1 › Подбор учитывает проектор, выходную наценку и скидку, а при превышении бюджета показывает пустой список (286ms)
+  ok 6 tests\example.spec.js:2:1 › Стартовая страница доступна (142ms)
+
+  6 passed (3.6s)

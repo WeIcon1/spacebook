@@ -1,6 +1,7 @@
 import { startRouter } from './router.js';
 import { api } from './services/api.js';
 import { renderBooking } from './views/booking.js';
+import { renderCatalog } from './views/catalog.js';
 import { bookingDetails, element, money, roomTypes } from './views/content.js';
 import * as view from './views/templates.js';
 
@@ -34,22 +35,12 @@ async function render(route, context) {
   app.innerHTML = '<p role="status">Загрузка…</p>';
   try {
     if (name === 'catalog') {
-      const spaces = await api.spaces();
+      const [spaces, services, tariffs, { today }] = await Promise.all([
+        api.spaces(), api.services(), api.tariffs(), api.meta(),
+      ]);
       if (!context.isCurrent()) return;
       show(view.catalog, 'Каталог помещений');
-      app.querySelector('#catalog-count').textContent = `Всего помещений: ${spaces.length}`;
-      const cards = spaces.map(room => {
-        const card = view.card();
-        card.querySelector('.thumb').textContent = roomTypes[room.type];
-        card.querySelector('h2').textContent = room.name;
-        card.querySelector('.muted').textContent = `До ${room.capacity} чел.`;
-        card.querySelector('.price').textContent = `${money(room.hourlyRate)} / час`;
-        const link = card.querySelector('a');
-        link.href = `/spaces/${room.id}`;
-        link.setAttribute('aria-label', `Подробнее: ${room.name}`);
-        return card;
-      });
-      app.querySelector('#space-list').replaceChildren(...cards);
+      renderCatalog(app, { spaces, services, tariffs, today });
     }
     if (name === 'detail') {
       const [room, services] = await Promise.all([api.space(id), api.services()]);

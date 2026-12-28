@@ -44,7 +44,7 @@ const server=http.createServer(async(req,res)=>{
    let b;try{b=await body(req)}catch{return fail(res,400,'Некорректный JSON')}
    const error=validate(b);if(error)return fail(res,422,error);
    if(bookings.some(x=>overlap(x,b)))return fail(res,409,'Помещение уже занято на выбранное время');
-   // No await between check and insertion: atomic in this single-process training server.
+   // Проверяю пересечение и сразу записываю бронь. Без await другой запрос не вклинится между этими действиями.
    const {spaceId,date,startHour,hours,people,serviceIds}=b;
    const result={id:++sequence,spaceId,date,startHour,hours,people,serviceIds,total:price(b),seed:false};bookings.push(result);return json(res,201,result);
   }
@@ -54,7 +54,7 @@ const server=http.createServer(async(req,res)=>{
  const decoded=decodeURIComponent(path);
  let file=resolve(staticRoot,'.'+decoded);
  if(file!==staticRoot&&!file.startsWith(staticRoot.endsWith(sep)?staticRoot:staticRoot+sep))return fail(res,403,'Forbidden');
- // Serve only public frontend source (never server files or arbitrary data).
+ // В режиме разработки отдаю только страницу и файлы из /src/. Остальные пути обрабатывает роутер.
  if(!dist&&decoded!=='/index.html'&&!decoded.startsWith('/src/'))file=resolve(staticRoot,'index.html');
  if(!existsSync(file)||!statSync(file).isFile()){if(extname(decoded))return fail(res,404,'File not found');file=resolve(staticRoot,'index.html')}
  res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(method==='HEAD'?undefined:readFileSync(file));

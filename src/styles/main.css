@@ -28,6 +28,19 @@
 }
 .breakdown dd { margin: 0; }
 
+#budget-title { margin: 0; }
+.budget-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.budget-fields input { width: 100%; min-width: 0; }
+.budget-services { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.budget-actions { justify-content: flex-start; }
+.budget-match { gap: 12px; align-content: start; }
+.budget-match :is(h2, p) { margin: 0; }
+.budget-match .price { font-size: 19px; }
+
 @media (max-width: 700px) {
-  #booking-form .actions > * { flex: 1 1 auto; }
+  #booking-form .actions > *, .budget-actions > * { flex: 1 1 auto; }
 }

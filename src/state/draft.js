@@ -35,7 +35,7 @@ export function updateDraft(patch) {
   try {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ version: 1, ...draft }));
   } catch {
-    // When storage is denied, the current page can still keep the draft in memory.
+    // Если localStorage недоступен, храню черновик в памяти до перезагрузки.
   }
   return draft;
 }
@@ -45,7 +45,7 @@ export function resetDraft() {
   try {
     localStorage.removeItem(DRAFT_KEY);
   } catch {
-    // The in-memory draft has already been cleared.
+    // Черновик в памяти уже сбросил. Ошибка localStorage не мешает продолжить.
   }
 }
 
